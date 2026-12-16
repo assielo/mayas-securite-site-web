@@ -43,6 +43,124 @@
             }
         };
     </script>
+    <!-- ==================== SYSTÈME MULTI-MODÈLES (AVEC TOUT BLANC PAR DÉFAUT) ==================== -->
+<style id="mayas-theme-engine">
+    /* MODÈLE 1 (PAR DÉFAUT) : TOUT BLANC (100% Blanc Pur Minimaliste & Épuré) */
+    :root, [data-theme="tout-blanc"] {
+        --bg-main: #FFFFFF;           /* Fond 100% blanc pur */
+        --bg-slate: #FFFFFF;          /* Sections secondaires 100% blanc pur */
+        --bg-card: #FFFFFF;           /* Cartes 100% blanc pur */
+        --border-color: #E5E7EB;      /* Bordures fines gris perle pour structurer les blocs */
+        --text-primary: #0B0F14;      /* Texte noir profond */
+        --text-secondary: #374151;    /* Texte secondaire gris anthracite */
+        --accent-gold: #D49A00;       /* Or sobre et contrasté sur blanc */
+        --accent-gold-hover: #B58300;
+        --accent-contrast: #FFFFFF;
+    }
+
+    /* MODÈLE 2 : OR & IVOIRE PRESTIGE */
+    [data-theme="ivoire-prestige"] {
+        --bg-main: #0B0F14;
+        --bg-slate: #131922;
+        --bg-card: #1A222D;
+        --border-color: #2A3544;
+        --text-primary: #F4EFE6;
+        --text-secondary: #CFC7B8;
+        --accent-gold: #F5C518;
+        --accent-gold-hover: #E0B000;
+        --accent-contrast: #0B0F14;
+    }
+
+    /* MODÈLE 3 : BLEU NUIT TACTIQUE (SOC & Tracking) */
+    [data-theme="bleu-tactique"] {
+        --bg-main: #060B16;
+        --bg-slate: #0D1627;
+        --bg-card: #132038;
+        --border-color: #223556;
+        --text-primary: #DCE7F5;
+        --text-secondary: #9FB3CE;
+        --accent-gold: #F5B818;
+        --accent-gold-hover: #D99F0B;
+        --accent-contrast: #060B16;
+    }
+
+    /* MODÈLE 4 : SABLE & ANTHRACITE (Mode Jour doux) */
+    [data-theme="sable-jour"] {
+        --bg-main: #EDE7DC;
+        --bg-slate: #E3DBD0;
+        --bg-card: #F6F2EA;
+        --border-color: #CFC5B4;
+        --text-primary: #141920;
+        --text-secondary: #3E4856;
+        --accent-gold: #C99308;
+        --accent-gold-hover: #A87904;
+        --accent-contrast: #141920;
+    }
+
+    /* Application globale sur toutes les classes du template */
+    body {
+        background-color: var(--bg-main) !important;
+        color: var(--text-primary) !important;
+    }
+    .bg-mayas-dark, .bg-\[\#070A0E\], .bg-mayas-dark\/95, .bg-mayas-dark\/90, .bg-mayas-dark\/80 {
+        background-color: var(--bg-main) !important;
+    }
+    .bg-mayas-slate { background-color: var(--bg-slate) !important; }
+    .bg-mayas-card, .bg-mayas-card\/80 { background-color: var(--bg-card) !important; }
+    .border-mayas-border { border-color: var(--border-color) !important; }
+
+    .text-white, .hover\:text-white:hover {
+        color: var(--text-primary) !important;
+    }
+    .text-gray-100, .text-gray-200, .text-gray-300, .text-gray-400, .text-gray-500 {
+        color: var(--text-secondary) !important;
+    }
+    .text-mayas-gold { color: var(--accent-gold) !important; }
+    .bg-mayas-gold { background-color: var(--accent-gold) !important; color: var(--accent-contrast) !important; }
+    .hover\:bg-mayas-goldHover:hover { background-color: var(--accent-gold-hover) !important; }
+    .border-mayas-gold { border-color: var(--accent-gold) !important; }
+
+    /* Ajustements spécifiques pour le mode TOUT BLANC */
+    #accueil,
+    [data-theme="tout-blanc"] #devis .bg-gradient-to-b,
+    [data-theme="sable-jour"] #devis .bg-gradient-to-b {
+        background: var(--bg-main) !important;
+    }
+    [data-theme="tout-blanc"] .bg-mayas-card {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04) !important;
+    }
+    /* Préserve la lisibilité des textes blancs superposés sur les photos sombres du carrousel */
+    [data-theme="tout-blanc"] .media-thumb .text-white,
+    [data-theme="sable-jour"] .media-thumb .text-white {
+        color: #FFFFFF !important;
+    }
+</style>
+
+<!-- Sélecteur flottant des 4 modèles (à coller juste avant </body>) -->
+<div class="fixed bottom-5 left-5 z-40 bg-mayas-card/95 backdrop-blur-md border border-mayas-gold/50 rounded-2xl p-2 shadow-xl flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+    <span class="px-2 text-mayas-gold uppercase font-mono hidden sm:inline">Modèle :</span>
+    <button type="button" onclick="setMayasTheme('tout-blanc')" class="px-2.5 py-1.5 rounded-xl bg-white hover:border-mayas-gold border border-gray-300 text-black cursor-pointer transition" title="100% Tout Blanc Pur">
+        1. Tout Blanc
+    </button>
+    <button type="button" onclick="setMayasTheme('ivoire-prestige')" class="px-2.5 py-1.5 rounded-xl bg-mayas-slate hover:border-mayas-gold border border-mayas-border text-white cursor-pointer transition" title="Noir & Ivoire Chaud">
+        2. Ivoire
+    </button>
+    <button type="button" onclick="setMayasTheme('bleu-tactique')" class="px-2.5 py-1.5 rounded-xl bg-mayas-slate hover:border-mayas-gold border border-mayas-border text-white cursor-pointer transition" title="Bleu Nuit Tactique SOC">
+        3. Tactique
+    </button>
+    <button type="button" onclick="setMayasTheme('sable-jour')" class="px-2.5 py-1.5 rounded-xl bg-mayas-slate hover:border-mayas-gold border border-mayas-border text-white cursor-pointer transition" title="Sable & Anthracite">
+        4. Sable
+    </button>
+</div>
+
+<script>
+    function setMayasTheme(themeName) {
+        document.documentElement.setAttribute('data-theme', themeName);
+        localStorage.setItem('mayas-selected-theme', themeName);
+    }
+    // Active "tout-blanc" par défaut
+    setMayasTheme(localStorage.getItem('mayas-selected-theme') || 'tout-blanc');
+</script>
 
     <style>
         /* Animation de transition douce pour les panneaux dynamiques */
